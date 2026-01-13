@@ -1,23 +1,24 @@
-package ru.ablaeva.study;
+package ru.ablaeva.animal;
 
-public class Cat {
+public class Cat implements Meowable{
     private String name;
     
-    public Cat(String name) {
-        setName(name);
+    public Cat(String n) {
+        setName(n);
     }
 
     public String getName() {
         return name;
     }
 
-    public void setName(String name) {
-        if (name == null || name.isBlank()) {
+    public void setName(String n) {
+        if (n == null || n.isBlank()) {
             throw new IllegalArgumentException("У котика должно быть имя!");
         }
-        this.name = name;
+        this.name = n;
     }
 
+    @Override
     public void meow() {
         System.out.println(name +": мяу!");
     }

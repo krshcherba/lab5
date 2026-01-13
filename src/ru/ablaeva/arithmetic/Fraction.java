@@ -1,6 +1,6 @@
-package ru.ablaeva.study;
+package ru.ablaeva.arithmetic;
 
-public class Fraction {
+public class Fraction implements InnerFraction{
     private int numerator;
     private int denominator;
 
@@ -9,18 +9,30 @@ public class Fraction {
         setDenominator(d);;
     }
 
-    public int getNumerator() { return numerator; }
-    public int getDenomirator() {return denominator; }
+    public int getNumerator() { 
+        return numerator; 
+    }
 
+    public int getDenomirator() {
+        return denominator; 
+    }
+
+    @Override
     public void setNumerator(int n) {
         this.numerator = n;
     }
 
+    @Override
     public void setDenominator(int d) {
         if (d <= 0) {
             throw new IllegalArgumentException("Знаменатель должен быть положительным числом. Получено: " + d);
         }
         this.denominator = d;
+    }
+
+    @Override
+    public double getValue() {
+        return (double) numerator / denominator;
     }
 
     @Override
