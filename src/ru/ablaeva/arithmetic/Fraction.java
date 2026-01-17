@@ -13,7 +13,7 @@ public class Fraction implements InnerFraction{
         return numerator; 
     }
 
-    public int getDenomirator() {
+    public int getDenominator() {
         return denominator; 
     }
 
