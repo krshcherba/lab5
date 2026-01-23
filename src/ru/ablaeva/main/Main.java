@@ -3,16 +3,20 @@ package ru.ablaeva.main;
 import ru.ablaeva.animal.*;
 import ru.ablaeva.arithmetic.*;
 import ru.ablaeva.geometry.*;
+import ru.ablaeva.people.*;
 
 import java.util.Scanner;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.function.Function;
 import java.util.regex.Pattern;
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -102,8 +106,8 @@ public class Main {
             long cachedTime = System.nanoTime() - start;
             
             System.out.printf("Обычная: " + regularTime / 1_000_000.0);
-            System.out.printf("Кэширующая: " + cachedTime / 1_000_000.0);
-            System.out.printf("Ускорение: " + (double)regularTime / cachedTime);
+            System.out.printf("\nКэширующая: " + cachedTime / 1_000_000.0);
+            System.out.printf("\nУскорение: " + (double)regularTime / cachedTime);
             
             System.out.print("\nВведите новый числитель: ");
             int newNumerator = scanner.nextInt();
@@ -215,7 +219,29 @@ public class Main {
         System.out.println("\nВсего показано: " + count + " участников");
     }
 
-    private static void task5() {}
+    private static void task5() {
+        System.out.print("Введите путь к файлу: ");
+        String filePath = scanner.nextLine();
+
+        try {
+            Scanner fileScanner = new Scanner(new File(filePath), "UTF-8");
+            HashSet<Character> letters = new HashSet<>();
+
+            while (fileScanner.hasNextLine()) {
+                String line = fileScanner.nextLine().toLowerCase(); // приводим к нижнему регистру
+                for (char c : line.toCharArray()) {
+                    if ((c >= 'а' && c <= 'я') || c == 'ё') { // проверка на русскую букву
+                        letters.add(c);
+                    }
+                }
+            }
+
+            fileScanner.close();
+            System.out.println(letters.size());
+        } catch (FileNotFoundException e) {
+            System.out.println("Файл не найден! Проверьте путь: " + filePath);
+        }
+    }
     private static void task6() {
         List<Integer> numbers = Arrays.asList(1, 2, 3);
         System.out.println("Исходный список: " + numbers);
@@ -231,5 +257,28 @@ public class Main {
             System.out.println("  Оставшиеся: " + queue);
         }
     }
-    private static void task7() {}
+    private static void task7() {
+        System.err.println("Задача 1:");
+        List<Point> points = Arrays.asList(
+                new Point(1, 2),
+                new Point(2, -3),
+                new Point(1, 2),
+                new Point(3, -5),
+                new Point(2, 4)
+        );
+
+        Polyline polyline = PolylineBuilder.buildPolyline(points);
+        System.out.println(polyline);
+
+
+        System.out.print("Задача 2. Введите путь к файлу: ");
+        String filePath = scanner.nextLine();
+
+        try {
+            Map<Integer, List<String>> grouped = PeopleFileReader.readAndGroupPeople(filePath);
+            System.out.println(grouped);
+        } catch (FileNotFoundException e) {
+            System.out.println("Файл не найден: " + filePath);
+        }
+    }
 }

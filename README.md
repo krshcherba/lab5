@@ -103,7 +103,8 @@
         }
     }
 
-# Задание 1
+
+# Задание 2
 ## Задача 1
 ### Количество мяуканий
 Необходимо воспользоваться классом Кот и методом принимающим всех мяукающих из задачи 2.5.4. 
@@ -141,6 +142,7 @@ public void meow();
         }
     }
 
+
 # Задание 3
 ## Задача 3
 ### Список
@@ -170,6 +172,7 @@ public void meow();
             return queue;
         }
     }
+
 
 # Задание 4
 ## Задача 3
@@ -255,6 +258,48 @@ public void meow();
         System.out.println("\nВсего показано: " + count + " участников");
     }
 
+
+# Задание 5
+## Задача 7
+### Сет
+Файл	содержит	текст	на	русском	языке.	Сколько	разных	букв	встречается	в	тексте?
+### Алгоритм
+    package ru.ablaeva.people;
+
+    import java.io.File;
+    import java.io.FileNotFoundException;
+    import java.util.*;
+    import java.util.stream.Collectors;
+
+    public class PeopleFileReader {
+        public static Map<Integer, List<String>> readAndGroupPeople(String filePath) throws FileNotFoundException {
+            Scanner fileScanner = new Scanner(new File(filePath), "UTF-8");
+
+            Map<Integer, List<String>> result = fileScanner.tokens()
+                    .filter(line -> !line.isBlank())             
+                    .map(line -> line.split(":", 2))            
+                    .filter(parts -> parts.length == 2 && !parts[1].isBlank()) 
+                    .map(parts -> new AbstractMap.SimpleEntry<>(
+                            Integer.parseInt(parts[1].trim()),  
+                            capitalize(parts[0].trim())          
+                    ))
+                    .collect(Collectors.groupingBy(
+                            Map.Entry::getKey,
+                            LinkedHashMap::new,                   
+                            Collectors.mapping(Map.Entry::getValue, Collectors.toList())
+                    ));
+
+            fileScanner.close();
+            return result;
+        }
+
+        private static String capitalize(String name) {
+            if (name.isEmpty()) return name;
+            return name.substring(0, 1).toUpperCase() + name.substring(1).toLowerCase();
+        }
+    }
+
+
 # Задание 6
 ## Задача 2
 ### Очередь
@@ -282,5 +327,85 @@ public void meow();
             }
             
             return queue;
+        }
+    }
+
+
+# Задание 7
+## Задача 1
+Необходимо	написать	стрим:	
+Дан	набор	объектов	типа	Point,	необходимо	взять	все	Point	в	разных	координатах,	убрать	с	
+одинаковыми	X,Y,	отсортировать	по	X,	отрицательные	Y	сделать	положительными	и	собрать	это	
+все	в	ломаную	(объект	типа	Polyline)
+### Алгоритм решения
+    package ru.ablaeva.geometry;
+
+    import java.util.*;
+    import java.util.stream.Collectors;
+
+    public class PolylineBuilder {
+
+        public static Polyline buildPolyline(List<Point> points) {
+            Set<String> seen = new HashSet<>();
+
+            Point[] uniqueSortedPoints = points.stream()
+                    .filter(p -> seen.add(p.getX() + "," + p.getY()))
+                    .map(p -> new Point(p.getX(), Math.abs(p.getY())))
+                    .sorted(Comparator.comparingInt(Point::getX))
+                    .toArray(Point[]::new);
+
+            if (uniqueSortedPoints.length < 2) {
+                throw new IllegalArgumentException("Недостаточно уникальных точек для построения ломаной");
+            }
+
+            return new Polyline(uniqueSortedPoints);
+        }
+    }
+
+
+## Задача 2
+Дан	текстовый	файл	со	строками,	содержащими	имя	человека	и	его	номер	в	следующей	форме:	
+Вася:5	
+Петя:3	
+Аня:5	
+Номера	людей	могут	повторяться.	У	каких-то	людей	может	не	быть	номера.	
+Необходимо	написать	стрим	выполняющую	следующее:	
+читаются	все	люди	из	файла,	все	имена	приводится	к	нижнему	регистру,	но	с	первой	буквой	в	
+верхнем	регистре,	убираем	из	перечня	всех	людей	без	номеров,	а	имена	оставшихся	группируются	
+по	их	номеру:	
+[5:[Вася,	Аня],	3:[Петя]]	
+### Алгоритм решения
+    package ru.ablaeva.people;
+
+    import java.io.File;
+    import java.io.FileNotFoundException;
+    import java.util.*;
+    import java.util.stream.Collectors;
+
+    public class PeopleFileReader {
+        public static Map<Integer, List<String>> readAndGroupPeople(String filePath) throws FileNotFoundException {
+            Scanner fileScanner = new Scanner(new File(filePath), "UTF-8");
+
+            Map<Integer, List<String>> result = fileScanner.tokens()
+                    .filter(line -> !line.isBlank())             
+                    .map(line -> line.split(":", 2))            
+                    .filter(parts -> parts.length == 2 && !parts[1].isBlank()) 
+                    .map(parts -> new AbstractMap.SimpleEntry<>(
+                            Integer.parseInt(parts[1].trim()),  
+                            capitalize(parts[0].trim())          
+                    ))
+                    .collect(Collectors.groupingBy(
+                            Map.Entry::getKey,
+                            LinkedHashMap::new,                   
+                            Collectors.mapping(Map.Entry::getValue, Collectors.toList())
+                    ));
+
+            fileScanner.close();
+            return result;
+        }
+
+        private static String capitalize(String name) {
+            if (name.isEmpty()) return name;
+            return name.substring(0, 1).toUpperCase() + name.substring(1).toLowerCase();
         }
     }
